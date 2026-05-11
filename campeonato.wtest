@@ -1,0 +1,62 @@
+import pilotos.*
+import campeonato.*
+import neumaticos.*
+
+
+describe "Pruebas de campeonato de F1 2024" {
+
+  test "Verstappen gana la carrera y hace vuelta rápida. Sus puntos pasan a 463. En segundo lugar llega Leclerc." {
+    verstappen.ganarCarrera(campeonato)
+    verstappen.hacerVueltaRapida()
+    campeonato.segundoLugar(leclerc)
+    assert.equals(463, verstappen.puntos())
+    assert.equals(leclerc, campeonato.segundoLugar())
+  }
+  
+  test "Norris gana la carrera y en segundo lugar llega Piastri. Sus puntos pasan a 399 y los de Piastri suben a 295." {
+    campeonato.segundoLugar(piastri)
+    norris.ganarCarrera(campeonato)
+    assert.equals(399, norris.puntos())
+    assert.equals(295, piastri.puntos())
+  }
+  
+  test "Sainz gana dos carreras consecutivas. Tras la primera tiene 266 puntos; tras la segunda, 301." {
+    sainz.ganarCarrera(campeonato)
+    assert.equals(266, sainz.puntos())
+    sainz.ganarCarrera(campeonato)
+    assert.equals(301, sainz.puntos())
+  }
+  
+  test "Ferrari acumula al inicio 597 puntos entre Leclerc y Sainz, su piloto mejor posicionado es Leclerc" {
+    assert.equals(597, leclerc.puntos() + sainz.puntos())
+    assert.that(leclerc.puntos() > sainz.puntos())
+    //assert.equals(leclerc, campeonato.mejorPiloto(ferrari))
+  }
+  
+  test "Con una temperatura de 24 °C, Verstappen sale con blando y Norris con medio. El ingeniero registra 10 vueltas respectivamente. Solo el neumático de Verstappen es apto para esa temperatura. Verstappen entra a boxes y sale con duro: ahora tiene 45 vueltas y su neumático ya no es apto." {
+    campeonato.temperatura(24)
+    //pista.temperatura(24)
+    verstappen.irAPits(blando)
+    norris.irAPits(medio)  
+    verstappen.vueltasHechasConElMismoNeumatico(10)
+    norris.vueltasHechasConElMismoNeumatico(10)
+    
+    assert.that(verstappen.rindeParaTemperaturaCarrera(campeonato))
+    assert.that(!norris.rindeParaTemperaturaCarrera(campeonato))
+    
+    verstappen.irAPits(duro)
+    
+    assert.equals(45,verstappen.vueltasRestantesConNEumaticoActual())
+    assert.that(!verstappen.rindeParaTemperaturaCarrera(campeonato))
+  }
+  
+  test "Con los cinco pilotos en el campeonato usando los puntos iniciales: el total repartido es 1700, el líder es Verstappen, el delta es 196 y el campeonato no es competitivo. Los pilotos con más de 300 puntos son Verstappen, Norris y Leclerc." {
+    assert.equals(1700, campeonato.pilotos().map({ piloto => piloto.puntos() }).sum())
+    assert.equals(verstappen, campeonato.lider())
+    assert.equals(196, campeonato.deltaCampeonato())
+    assert.that(!campeonato.esCompetitivo())
+    assert.that(campeonato.pilotosDestacados().contains(verstappen))
+    assert.that(campeonato.pilotosDestacados().contains(norris))
+    assert.that(campeonato.pilotosDestacados().contains(leclerc))
+  }
+}
