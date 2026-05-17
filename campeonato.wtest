@@ -1,6 +1,7 @@
 import pilotos.*
 import campeonato.*
 import neumaticos.*
+import escuderias.*
 
 
 describe "Pruebas de campeonato de F1 2024" {
@@ -30,7 +31,7 @@ describe "Pruebas de campeonato de F1 2024" {
   test "Ferrari acumula al inicio 597 puntos entre Leclerc y Sainz, su piloto mejor posicionado es Leclerc" {
     assert.equals(597, leclerc.puntos() + sainz.puntos())
     assert.that(leclerc.puntos() > sainz.puntos())
-    //assert.equals(leclerc, campeonato.mejorPiloto(ferrari))
+    assert.equals(leclerc, campeonato.mejorPiloto(ferrari))
   }
   
   test "Con una temperatura de 24 °C, Verstappen sale con blando y Norris con medio. El ingeniero registra 10 vueltas respectivamente. Solo el neumático de Verstappen es apto para esa temperatura. Verstappen entra a boxes y sale con duro: ahora tiene 45 vueltas y su neumático ya no es apto." {
