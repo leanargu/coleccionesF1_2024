@@ -1,5 +1,6 @@
 import pilotos.*
 
+
 object campeonato{
     
     const pilotos = [verstappen, leclerc, sainz, norris, piastri]
@@ -38,6 +39,10 @@ object campeonato{
     method escuderiaConMasPuntos() {
         const escuderias = pilotos.map({ piloto => piloto.scuderia() }).asSet()
         return escuderias.max({ escuderia => pilotos.filter({ piloto => piloto.scuderia() == escuderia }).map({ piloto => piloto.puntos() }).sum() })
+    }
+
+    method mejorPiloto(escuderia) {
+        return pilotos.filter({ piloto => piloto.scuderia() == escuderia }).max({ piloto => piloto.puntos() })
     }
     
     method pilotosUsandoCompuestoFueraDeRangoPara(temperatura) {
